@@ -1,0 +1,186 @@
+:root {
+  --bg: #0f0b05;
+  --text: #e459b6;
+  --muted: #0e0a06;
+  --line: rgba(0, 0, 0, 0.08);
+  --c-intro: #fff2f2;
+  --c-stat: #a132d4;
+  --c-avail: #f7f1bb;
+  --c-skills: #e9d5ff;
+  --c-social: #bfdbfe;
+  --c-contact: #801252;
+  --on-contact: #ffffff;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+
+.bento {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 170px;
+}
+
+.box {
+  border-radius: 24px;
+  padding: 22px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  transition: transform 0.25s;
+}
+.box:hover { transform: translateY(-4px); }
+
+h1 { margin: 12px 0 8px; font-size: 2.2rem; line-height: 1.1; }
+h2 { margin: 0 0 10px; font-size: 1rem; }
+p  { margin: 0; color: var(--muted); line-height: 1.55; }
+
+.intro {
+  grid-column: span 2;
+  grid-row: span 2;
+  background: var(--c-intro);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ec4899;
+}
+
+.feature {
+  grid-column: span 2;
+  grid-row: span 2;
+  position: relative;
+  color: #fff;
+  padding: 0;
+  background: linear-gradient(135deg, #6366f1, #ec4899 60%, #f97316);
+
+}
+.feature::before {
+  content: "";
+  position: absolute;
+  right: -40px; top: -40px;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+}
+.feature::after {
+  content: "";
+  position: absolute;
+  left: 30px; top: 40px;
+  width: 55%; height: 42%;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: 60px 90px 0 rgba(255, 255, 255, 0.14);
+}
+.label {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 22px;
+  z-index: 1;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+}
+.label small { opacity: 0.85; }
+.label h2 { margin: 2px 0 0; font-size: 1.4rem; }
+
+.stat {
+  background: var(--c-stat);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.stat b { font-size: 2.6rem; line-height: 1; }
+
+.avail {
+  background: var(--c-avail);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.dot {
+  display: inline-block;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #22c55e;
+  margin-right: 8px;
+  animation: pulse 1.8s infinite;
+}
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+  70%  { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+.skills { grid-column: span 2; background: var(--c-skills); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags span {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--bg);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.proj {
+  grid-column: span 2;
+  position: relative;
+  color: #fff;
+  padding: 0;
+  background: linear-gradient(120deg, #0ea5e9, #14b8a6);
+}
+.proj::before {
+  content: "";
+  position: absolute;
+  right: 24px; top: 20px;
+  width: 90px; height: 130px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.25);
+  border: 3px solid rgba(255, 255, 255, 0.5);
+}
+
+.social {
+  background: var(--c-social);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+}
+.social a { color: var(--text); font-weight: 600; text-decoration: none; }
+.social a:hover { text-decoration: underline; }
+.contact {
+  background: var(--c-contact);
+  color: var(--on-contact);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+.contact p { color: inherit; opacity: 0.8; margin-bottom: 8px; }
+.contact a { color: inherit; font-weight: 800; text-decoration: none; font-size: 1.1rem; }
+
+@media (max-width: 900px) {
+  .bento { grid-template-columns: repeat(2, 1fr); }
+  .intro { grid-column: span 2; grid-row: span 1; }
+}
+@media (max-width: 560px) {
+  body { padding: 14px; }
+  .bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
+  .bento > * { grid-column: span 1 !important; grid-row: auto !important; }
+  .feature, .proj { min-height: 200px; }
+  h1 { font-size: 1.8rem; }
+}
+
+
